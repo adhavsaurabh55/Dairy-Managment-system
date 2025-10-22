@@ -1,0 +1,639 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: linear-gradient(135deg, #F7FAFC 0%, #E2E8F0 100%);
+  --bg-secondary: rgba(255, 255, 255, 0.7);
+  --bg-tertiary: rgba(255, 255, 255, 0.9);
+  --bg-sidebar: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-table: rgba(255, 255, 255, 0.7);
+  --bg-login: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-login-card: rgba(255, 255, 255, 0.95);
+  --text-primary: #1A202C;
+  --text-secondary: #007BFF;
+  --text-light: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.2);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --hover-bg: rgba(255,255,255,0.1);
+  --table-hover: rgba(0, 123, 255, 0.1);
+  --btn-primary: linear-gradient(135deg, #007BFF 0%, #0056B3 100%);
+  --btn-warning: linear-gradient(135deg, #FFC107 0%, #FFB300 100%);
+  --btn-danger: linear-gradient(135deg, #DC3545 0%, #C82333 100%);
+  --icon-bg: linear-gradient(135deg, #007BFF 0%, #00BFA6 100%);
+  --progress-bg: #E2E8F0;
+  --scrollbar-thumb: linear-gradient(180deg, #007BFF 0%, #00BFA6 100%);
+  --card-products: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  --card-inventory: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+  --card-sales: linear-gradient(135deg, #E8F5E8 0%, #C8E6C9 100%);
+  --card-customers: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  --card-milk: linear-gradient(135deg, #FCE4EC 0%, #F8BBD9 100%);
+  --card-feeds: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+  --card-advance: linear-gradient(135deg, #F3E5F5 0%, #CE93D8 100%);
+  --card-invoice: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  --card-herds: linear-gradient(135deg, #F1F8E9 0%, #DCEDC8 100%);
+}
+
+body.dark-mode {
+  --bg-primary: linear-gradient(135deg, #1A202C 0%, #2D3748 100%);
+  --bg-secondary: rgba(0, 0, 0, 0.7);
+  --bg-tertiary: rgba(0, 0, 0, 0.9);
+  --bg-sidebar: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --bg-card: rgba(0, 0, 0, 0.7);
+  --bg-table: rgba(0, 0, 0, 0.7);
+  --bg-login: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --bg-login-card: rgba(0, 0, 0, 0.95);
+  --text-primary: #F7FAFC;
+  --text-secondary: #63B3ED;
+  --text-light: #1A202C;
+  --border-color: rgba(0, 0, 0, 0.3);
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --hover-bg: rgba(0,0,0,0.2);
+  --table-hover: rgba(99, 179, 237, 0.1);
+  --btn-primary: linear-gradient(135deg, #63B3ED 0%, #4299E1 100%);
+  --btn-warning: linear-gradient(135deg, #F6E05E 0%, #ECC94B 100%);
+  --btn-danger: linear-gradient(135deg, #FC8181 0%, #F56565 100%);
+  --icon-bg: linear-gradient(135deg, #63B3ED 0%, #38B2AC 100%);
+  --progress-bg: #4A5568;
+  --scrollbar-thumb: linear-gradient(180deg, #63B3ED 0%, #38B2AC 100%);
+  --card-products: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-inventory: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-sales: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-customers: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-milk: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-feeds: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-advance: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-invoice: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+  --card-herds: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-primary);
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 2px 0 10px var(--shadow-color);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar h4 {
+  color: #fff;
+  font-weight: 600;
+  padding: 20px 20px 10px;
+  margin: 0;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  font-size: 1.5rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 0;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.sidebar a:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-light);
+  border-left-color: #00BFA6;
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+.sidebar a.active {
+  background-color: rgba(0, 191, 166, 0.2);
+  border-left-color: #00BFA6;
+  color: #fff;
+  font-weight: 600;
+}
+
+.sidebar a svg {
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 250px;
+  min-height: 100vh;
+  padding: 20px;
+  background: transparent;
+}
+
+/* Header */
+.page-header {
+  background: var(--bg-secondary);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.page-header h2 {
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+}
+
+/* Cards and Dashboard */
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: all 0.3s ease;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.dashboard-card {
+  text-align: center;
+  padding: 30px;
+  border-radius: 20px;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.dashboard-icon {
+  color: var(--text-secondary);
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.card-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Tables */
+.table {
+  background: var(--bg-table);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.table thead th {
+  background: linear-gradient(135deg, #007BFF 0%, #00BFA6 100%);
+  color: #ffffff;
+  font-weight: 500;
+  border: none;
+  padding: 15px;
+}
+
+.table tbody td {
+  padding: 15px;
+  vertical-align: middle;
+  border-color: #e9ecef;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--table-hover);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--btn-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0056B3 0%, #004085 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-warning {
+  background: var(--btn-warning);
+  color: #333;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #FFB300 0%, #E6A700 100%);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: var(--btn-danger);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #C82333 0%, #A71E2A 100%);
+  transform: translateY(-2px);
+}
+
+/* Forms */
+.form-control {
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #4A90E2;
+  box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+}
+
+/* Login Page */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-login);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+  opacity: 0.3;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  background: var(--bg-login-card);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card h2 {
+  color: #228B22;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .page-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-card {
+    margin-bottom: 20px;
+  }
+
+  .login-card {
+    padding: 20px;
+    margin: 10px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-content {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Header Styles */
+.navbar {
+  background: var(--bg-tertiary);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--shadow-color);
+  box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: var(--text-secondary) !important;
+}
+
+.navbar-brand:hover {
+  color: #0056B3 !important;
+}
+
+/* Adjust sidebar for header */
+.sidebar {
+  top: 60px;
+  height: calc(100vh - 60px);
+}
+
+/* Footer Styles */
+footer {
+  background: linear-gradient(90deg, #f8f9fa 0%, #ffffff 100%);
+  border-top: 1px solid #e9ecef;
+}
+
+/* Background Pattern */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at 25% 25%, rgba(0, 123, 255, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 75% 75%, rgba(0, 191, 166, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Enhanced Animations */
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.page-content {
+  animation: bounceIn 0.6s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00BFA6 0%, #007BFF 100%);
+}
+
+/* Additional Attractive Elements */
+.table tbody tr:hover {
+  background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom Dashboard Cards */
+.dashboard-card-custom {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-card-custom:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.icon-bg {
+  background: var(--icon-bg);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.dashboard-card-custom h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.dashboard-card-custom .count {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.progress-bar-custom {
+  width: 100%;
+  height: 8px;
+  background-color: var(--progress-bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-custom .progress-bar {
+  background: var(--icon-bg);
+  transition: width 0.3s ease;
+}
+
+/* Quick Stats */
+.quick-stats {
+  display: flex;
+  justify-content: space-around;
+  background: var(--bg-secondary);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.stat-item svg {
+  color: var(--text-secondary);
+}
+
+/* Chart Containers */
+.chart-container {
+  background: var(--bg-secondary);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+.chart-container h4 {
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.login-card {
+  background: var(--bg-login-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+}
+
+.dashboard-card {
+  border: 1px solid var(--border-color);
+}
+
+.dashboard-card:hover {
+  border-color: var(--text-secondary);
+}
+
+.card-products {
+  background: var(--card-products);
+}
+
+.card-inventory {
+  background: var(--card-inventory);
+}
+
+.card-sales {
+  background: var(--card-sales);
+}
+
+.card-customers {
+  background: var(--card-customers);
+}
+
+.card-milk {
+  background: var(--card-milk);
+}
+
+.card-feeds {
+  background: var(--card-feeds);
+}
+
+.card-advance {
+  background: var(--card-advance);
+}
+
+.card-invoice {
+  background: var(--card-invoice);
+}
+
+.card-herds {
+  background: var(--card-herds);
+}

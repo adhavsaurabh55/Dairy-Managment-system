@@ -1,0 +1,76 @@
+
+# ----------------------------
+# Node.js & React common ignores
+# ----------------------------
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+build/
+.cache/
+.next/
+out/
+coverage/
+
+# Logs
+logs
+*.log
+logs/*.log
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Test coverage / reports
+coverage/
+.nyc_output/
+
+# TypeScript build artifacts
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm/
+
+# React specific (if using CRA)
+*.env.development
+*.env.production
+*.env.test
+.eslintcache
+
+# Backend specific
+uploads/
+public/uploads/
+tmp/
+data/
